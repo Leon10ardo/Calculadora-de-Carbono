@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Carbono 🌱</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <form method="POST" aria-label="Calculadora de emissões de carbono">
+            <h1>Calculadora de Carbono 🌱</h1>
+
+            <label for="distancia">Distância percorrida (km/mês):</label>
+            <input type="number" id="distancia" name="distancia" step="any" min="0" placeholder="Ex: 250" required>
+
+            <label for="transporte">Tipo de transporte:</label>
+            <select id="transporte" name="transporte" required>
+                <option value="">Selecione...</option>
+                <option value="carro">Carro</option>
+                <option value="moto">Moto</option>
+                <option value="onibus">Ônibus</option>
+                <option value="aviao">Avião</option>
+            </select>
+
+            <label for="combustivel">Combustível (para carro):</label>
+            <select id="combustivel" name="combustivel">
+                <option value="">Selecione...</option>
+                <option value="gasolina">Gasolina</option>
+                <option value="etanol">Etanol</option>
+                <option value="diesel">Diesel</option>
+                <option value="gnv">GNV</option>
+            </select>
+
+            <label for="kwh">Energia (kWh/mês):</label>
+            <input type="number" id="kwh" name="kwh" step="any" min="0" placeholder="Ex: 120" required>
+
+            <label for="botijoes">Botijões de gás/mês:</label>
+            <input type="number" id="botijoes" name="botijoes" step="any" min="0" placeholder="Ex: 2" required>
+
+            <label for="lixo">Lixo produzido (kg/mês):</label>
+            <input type="number" id="lixo" name="lixo" step="any" min="0" placeholder="Ex: 30" required>
+
+            <label for="projeto">Projeto de compensação:</label>
+            <select id="projeto" name="projeto" required>
+                <option value="">Selecione...</option>
+                <option value="reflorestamento">Reflorestamento (R$45)</option>
+                <option value="solar">Energia Solar (R$50)</option>
+                <option value="amazonia">Conservação da Amazônia (R$60)</option>
+            </select>
+
+            <button type="submit">Calcular</button>
+
+            {% if resultado %}
+            <section class="resultado">
+                <h3>Resultado:</h3>
+                <p><strong>Emissões:</strong> {{ emissao|round(2) }} kg CO₂ ({{ ton|round(3) }} toneladas)</p>
+                <p><strong>Créditos necessários:</strong> {{ creditos|round(3) }}</p>
+                <p><strong>Custo total:</strong> R$ {{ custo|round(2) }}</p>
+            </section>
+            {% elif erro %}
+            <section class="resultado erro">
+                <h3>Erro:</h3>
+                <p>{{ erro }}</p>
+            </section>
+            {% endif %}
+
+            <footer>
+                <p>© {{ now().year if now else "2025" }} - Calculadora de Carbono</p>
+                <p class="creditos">Desenvolvido por Pedro Santos</p>
+            </footer>
+        </form>
+    </main>
+</body>
+</html>
